@@ -41,7 +41,8 @@ jobs:
           # List available Xcode versions
           ls -d /Applications/Xcode*.app 2>/dev/null || true
           # Pick the highest-versioned Xcode available
-          latest=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
+          shopt -s nullglob
+          latest=$(printf '%s\n' /Applications/Xcode_*.app | sort -V | tail -1)
           if [[ -n "$latest" ]]; then
             echo "Selecting $latest"
             sudo xcode-select -s "$latest/Contents/Developer"
@@ -130,4 +131,4 @@ jobs:
           version="${{ steps.version.outputs.value }}"
           git add Formula/apfel.rb
           git commit -m "apfel v$version"
-          git push origin HEAD:$TAP_BRANCH
+          git push origin "HEAD:$TAP_BRANCH"
