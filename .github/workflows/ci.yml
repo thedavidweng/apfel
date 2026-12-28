@@ -18,7 +18,8 @@ jobs:
 
       - name: Select latest Xcode
         run: |
-          latest=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
+          shopt -s nullglob
+          latest=$(printf '%s\n' /Applications/Xcode_*.app | sort -V | tail -1)
           if [[ -n "$latest" ]]; then
             echo "Selecting $latest"
             sudo xcode-select -s "$latest/Contents/Developer"

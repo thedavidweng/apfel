@@ -228,5 +228,5 @@ private func absolutePath(for path: String, relativeTo workingDirectory: URL) ->
     if path.hasPrefix("/") {
         return URL(fileURLWithPath: path).standardizedFileURL.path
     }
-    return URL(fileURLWithPath: path, relativeTo: workingDirectory).standardizedFileURL.path
+    return workingDirectory.appendingPathComponent(path).standardizedFileURL.path
 }
